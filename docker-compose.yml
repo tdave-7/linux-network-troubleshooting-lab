@@ -1,0 +1,35 @@
+
+services:
+  client-node:
+    image: ubuntu:24.04
+    container_name: client-node
+    hostname: client-node
+    cap_add:
+      - NET_ADMIN
+      - NET_RAW
+    networks:
+      lab_bridge:
+        ipv4_address: 172.28.0.10
+    command: >
+      bash -c "apt-get update && apt-get install -y iproute2 iputils-ping dnsutils tcpdump curl netcat-openbsd && sleep infinity"
+
+  server-node:
+    image: ubuntu:24.04
+    container_name: server-node
+    hostname: server-node
+    cap_add:
+      - NET_ADMIN
+      - NET_RAW
+    networks:
+      lab_bridge:
+        ipv4_address: 172.28.0.20
+    command: >
+      bash -c "apt-get update && apt-get install -y iproute2 iputils-ping nftables tcpdump python3 dnsmasq && sleep infinity"
+
+networks:
+  lab_bridge:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 172.28.0.0/24
+          gateway: 172.28.0.1
