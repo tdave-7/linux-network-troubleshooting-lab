@@ -11,7 +11,7 @@ nft add rule inet lab_fw input udp dport 53 counter accept
 
 echo "[+] Applied healthy stateful nftables policy:"
 nft list ruleset
-EOF
+
 
 sed -i 's/\r$//' scripts/firewall-break.sh scripts/firewall-fix.sh
 chmod +x scripts/firewall-break.sh scripts/firewall-fix.sh
