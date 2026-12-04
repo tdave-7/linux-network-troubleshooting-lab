@@ -67,10 +67,10 @@ Before injecting faults, I verified Layer 3 interface addressing (`ip -br addr`)
 ![nftables Drop Counter](screenshots/nftables-drop-counter.png)
 
 ### Wireshark Analysis: Silent Drop ([`pcaps/01-tcp-drop.pcap`](pcaps/01-tcp-drop.pcap))
-![Wireshark SYN Retransmissions](screenshots/image_fde5ab.png)
+![Wireshark SYN Retransmissions](screenshots/drop1.png)
 
 ### Wireshark Analysis: Active Reset ([`pcaps/02-tcp-reject.pcap`](pcaps/02-tcp-reject.pcap))
-![Wireshark TCP Reset](screenshots/image_fd7223.png)
+![Wireshark TCP Reset](screenshots/reject.png)
 
 ---
 
